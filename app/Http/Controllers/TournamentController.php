@@ -8,7 +8,9 @@ use App\Models\Tournament;
 use App\Services\BracketEngine;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use App\Models\Admin;
 
 class TournamentController extends Controller
 {
@@ -201,9 +203,34 @@ class TournamentController extends Controller
         return back()->with('ok', 'Match updated');
     }
 
+    public function loginForm()
+    {
+        return view('admin.login');
+    }
+
+    public function authenticate(Request $request)
+    {
+        $data = $request->validate([
+            'username' => 'required|string',
+            'password' => 'required|string',
+        ]);
+
+        $admin = Admin::where('username', $data['username'])->first();
+        if ($admin && Hash::check($data['password'], $admin->password)) {
+            session([
+                'admin_id' => $admin->id,
+                'admin_authed' => true,
+                'admin_username' => $admin->username,
+            ]);
+            return redirect()->route('admin.tournaments.index')->with('ok', 'Welcome back, ' . $admin->username);
+        }
+
+        return back()->withErrors(['login' => 'Invalid username or password'])->withInput($request->only('username'));
+    }
+
     public function logout()
     {
-        session()->forget('admin_authed');
+        session()->forget(['admin_id', 'admin_authed', 'admin_username']);
         return redirect()->route('tournaments.index');
     }
 

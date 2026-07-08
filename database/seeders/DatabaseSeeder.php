@@ -33,6 +33,7 @@ class DatabaseSeeder extends Seeder
                 'Two groups, top two advance to a knockout playoff.'],
         ];
 
+        if (Tournament::count() === 0) {
         foreach ($defs as $i => [$name, $type, $format, $max, $gc, $apg, $swiss, $desc]) {
             $t = Tournament::create([
                 'name' => $name,
@@ -60,5 +61,11 @@ class DatabaseSeeder extends Seeder
 
             BracketEngine::build($t);
         }
+        }
+
+        \App\Models\Admin::updateOrCreate(
+            ['username' => env('ADMIN_USERNAME', 'admin')],
+            ['password' => \Illuminate\Support\Facades\Hash::make(env('ADMIN_PASSWORD', 'champion2026'))]
+        );
     }
 }

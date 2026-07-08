@@ -29,7 +29,7 @@
                         <button class="touch inline-flex items-center rounded-xl px-3 text-sm font-semibold text-slate-400 transition hover:text-white">Logout</button>
                     </form>
                 @else
-                    <a href="{{ route('admin.tournaments.index') }}?token={{ config('app.admin_token') }}" class="touch inline-flex items-center rounded-xl border border-neon-cyan/50 bg-neon-cyan/5 px-4 text-sm font-semibold text-neon-cyan transition hover:bg-neon-cyan/10">Admin Login</a>
+                    <a href="{{ route('admin.login') }}" class="touch inline-flex items-center rounded-xl border border-neon-cyan/50 bg-neon-cyan/5 px-4 text-sm font-semibold text-neon-cyan transition hover:bg-neon-cyan/10">Admin Login</a>
                 @endif
             </div>
         </div>

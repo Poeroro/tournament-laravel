@@ -10,23 +10,15 @@ class Admin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $token = config('app.admin_token');
-
-        if (session('admin_authed')) {
+        if (session('admin_id')) {
             return $next($request);
         }
 
-        if ($request->query('token') && $request->query('token') === $token) {
-            session(['admin_authed' => true]);
+        $name = $request->route()?->getName();
+        if (in_array($name, ['admin.login', 'admin.authenticate', 'admin.logout'], true)) {
             return $next($request);
         }
 
-        // Allow logout
-        if ($request->route()?->getName() === 'admin.logout') {
-            session()->forget('admin_authed');
-            return redirect()->route('tournaments.index');
-        }
-
-        abort(403, 'Admin access required. Use ?token=YOUR_TOKEN');
+        return redirect()->route('admin.login');
     }
 }

@@ -10,7 +10,12 @@ Route::get('/t/{tournament}/bracket', [TournamentController::class, 'bracket'])-
 Route::get('/t/{tournament}/standings', [TournamentController::class, 'standings'])->name('tournaments.standings');
 Route::get('/t/{tournament}/participants', [TournamentController::class, 'participants'])->name('tournaments.participants');
 
-// ─── Admin ─────────────────────────────────────────────────────────────────
+// ─── Admin auth (public) ───────────────────────────────────────────────────
+Route::get('/admin/login', [TournamentController::class, 'loginForm'])->name('admin.login');
+Route::post('/admin/login', [TournamentController::class, 'authenticate'])->name('admin.authenticate');
+Route::post('/admin/logout', [TournamentController::class, 'logout'])->name('admin.logout');
+
+// ─── Admin (protected) ─────────────────────────────────────────────────────
 Route::middleware('admin')->group(function () {
     Route::get('/admin', [TournamentController::class, 'adminIndex'])->name('admin.tournaments.index');
     Route::post('/admin/tournaments', [TournamentController::class, 'store'])->name('admin.tournaments.store');
@@ -22,5 +27,4 @@ Route::middleware('admin')->group(function () {
     Route::post('/admin/participants/{participant}', [TournamentController::class, 'updateParticipant'])->name('admin.participants.update');
     Route::post('/admin/participants/{participant}/remove', [TournamentController::class, 'removeParticipant'])->name('admin.participants.remove');
     Route::post('/admin/matches/{match}', [TournamentController::class, 'updateMatch'])->name('admin.matches.update');
-    Route::post('/admin/logout', [TournamentController::class, 'logout'])->name('admin.logout');
 });
