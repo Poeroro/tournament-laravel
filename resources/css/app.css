@@ -1,9 +1,102 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Orbitron', sans-serif;
+    --font-head: 'Rajdhani', sans-serif;
+
+    --color-void: #05060f;
+    --color-abyss: #0a0e1f;
+    --color-panel: #0e1330;
+    --color-neon-cyan: #22e0ff;
+    --color-neon-magenta: #ff3db5;
+    --color-neon-violet: #a855f7;
+}
+
+@layer base {
+    body {
+        background-color: var(--color-void);
+        color: #cdd6f4;
+        font-family: var(--font-sans);
+        background-image:
+            radial-gradient(1100px 600px at 100% -10%, rgba(255, 61, 181, 0.14), transparent 60%),
+            radial-gradient(1000px 520px at -10% 8%, rgba(34, 224, 255, 0.14), transparent 55%),
+            linear-gradient(180deg, #05060f 0%, #070a18 100%);
+        background-attachment: fixed;
+    }
+    ::-webkit-scrollbar { height: 8px; width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(34, 224, 255, 0.30); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 61, 181, 0.45); }
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+}
+
+@layer components {
+    .neon-title { font-family: var(--font-display); letter-spacing: .02em; }
+    .neon-gradient-text {
+        background: linear-gradient(90deg, var(--color-neon-cyan), var(--color-neon-magenta));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    .glass {
+        background: rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .neon-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(14px);
+        transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .neon-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(34, 224, 255, 0.5);
+        box-shadow: 0 0 26px rgba(34, 224, 255, 0.22);
+    }
+    .neon-btn {
+        background: linear-gradient(90deg, var(--color-neon-cyan), var(--color-neon-magenta));
+        color: #05060f;
+        font-weight: 700;
+        box-shadow: 0 0 18px rgba(34, 224, 255, 0.35);
+        transition: box-shadow .18s ease, opacity .18s ease;
+    }
+    .neon-btn:hover { box-shadow: 0 0 30px rgba(255, 61, 181, 0.5); }
+    .neon-btn-ghost {
+        border: 1px solid rgba(34, 224, 255, 0.5);
+        color: var(--color-neon-cyan);
+        background: rgba(34, 224, 255, 0.06);
+        transition: background .18s ease, box-shadow .18s ease;
+    }
+    .neon-btn-ghost:hover { background: rgba(34, 224, 255, 0.12); box-shadow: 0 0 18px rgba(34, 224, 255, 0.25); }
+    .neon-chip {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.05);
+        color: #cbd5e1;
+    }
+    .field {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #e5e7eb;
+        transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .field:focus {
+        border-color: var(--color-neon-cyan);
+        box-shadow: 0 0 0 3px rgba(34, 224, 255, 0.18);
+        outline: none;
+    }
+    .match-win {
+        background: rgba(34, 224, 255, 0.10);
+        border-color: rgba(34, 224, 255, 0.55);
+        color: #e6fbff;
+        box-shadow: 0 0 14px rgba(34, 224, 255, 0.22);
+    }
+    .match-lose { color: rgba(203, 213, 225, 0.40); }
 }
